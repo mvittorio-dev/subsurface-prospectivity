@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "subsurface-prospectivity: Spatially honest ML prospectivity mapping for oil, gas, geothermal and minerals: weights-of-evidence vs. gradient boosting with spatial block cross-validation"
+authors:
+  - family-names: Vittorio
+    given-names: Michele
+    affiliation: "Center for Analytics, University of New Haven"
+version: 0.1.0
+date-released: "2026-12-01"
+license: MIT
+repository-code: "https://github.com/micvittorio-unh/subsurface-prospectivity"
+keywords: ["oil-and-gas", "geothermal", "prospectivity-mapping", "geoscience", "spatial-cross-validation", "machine-learning", "energy-transition", "gis"]
