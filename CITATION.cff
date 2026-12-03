@@ -4,9 +4,9 @@ title: "subsurface-prospectivity: Spatially honest ML prospectivity mapping for 
 authors:
   - family-names: Vittorio
     given-names: Michele
-    affiliation: "Center for Analytics, University of New Haven"
+    orcid: "https://orcid.org/0000-0002-4980-8452"
 version: 0.1.0
 date-released: "2026-12-01"
 license: MIT
-repository-code: "https://github.com/micvittorio-unh/subsurface-prospectivity"
+repository-code: "https://github.com/mvittorio-dev/subsurface-prospectivity"
 keywords: ["oil-and-gas", "geothermal", "prospectivity-mapping", "geoscience", "spatial-cross-validation", "machine-learning", "energy-transition", "gis"]

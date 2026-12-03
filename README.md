@@ -2,7 +2,7 @@
 
 **Machine-learning prospectivity mapping for oil and gas, geothermal, critical minerals and CO₂-storage screening, validated honestly with spatial block cross-validation.**
 
-![CI](https://github.com/micvittorio-unh/subsurface-prospectivity/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/mvittorio-dev/subsurface-prospectivity/actions/workflows/ci.yml/badge.svg)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
 ![demo](docs/figures/prospectivity.png)
@@ -68,4 +68,4 @@ USGS National Geophysical Database (gravity and magnetics) · USGS MRDS / USMIN 
 See [`CITATION.cff`](CITATION.cff). MIT-licensed.
 
 ---
-Developed by **Michele Vittorio**, Center for Analytics, University of New Haven.
+Developed by **Michele Vittorio**.
