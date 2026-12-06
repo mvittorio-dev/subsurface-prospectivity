@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "subsurface-prospectivity"
 version = "0.1.0"
-description = "Spatially honest ML prospectivity mapping for oil, gas, geothermal and minerals: weights-of-evidence vs. gradient boosting with spatial block cross-validation"
+description = "ML prospectivity mapping for oil, gas, geothermal, minerals and CO2 storage, comparing weights of evidence and gradient boosting under spatial cross-validation"
 readme = "README.md"
 license = {text = "MIT"}
 authors = [{name = "Michele Vittorio"}]
