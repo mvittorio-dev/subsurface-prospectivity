@@ -1,0 +1,482 @@
+{
+ "grid": {
+  "rows": 126,
+  "cols": 103,
+  "cell_km": 2.0,
+  "training_sites": 537,
+  "positive_cells": 254,
+  "positive_share": 0.019571582678378795,
+  "all_mrds_gold_records": 1506
+ },
+ "wofe": {
+  "weights": [
+   {
+    "layer": "dist_fault_km <= 0",
+    "W+": 0.713,
+    "W-": -0.681,
+    "C": 1.394,
+    "studentized_C": 10.46,
+    "deposits_in_pattern": 167,
+    "area_fraction": 0.329
+   },
+   {
+    "layer": "dist_carbonate_km <= 2",
+    "W+": 1.069,
+    "W-": -0.952,
+    "C": 2.021,
+    "studentized_C": 14.514,
+    "deposits_in_pattern": 180,
+    "area_fraction": 0.252
+   },
+   {
+    "layer": "dist_intrusive_km <= 16",
+    "W+": 0.135,
+    "W-": -0.695,
+    "C": 0.829,
+    "studentized_C": 4.15,
+    "deposits_in_pattern": 226,
+    "area_fraction": 0.778
+   },
+   {
+    "layer": "lithodiversity_5km >= 5",
+    "W+": 0.552,
+    "W-": -0.579,
+    "C": 1.132,
+    "studentized_C": 8.543,
+    "deposits_in_pattern": 165,
+    "area_fraction": 0.379
+   },
+   {
+    "layer": "not young basin fill",
+    "W+": 0.498,
+    "W-": -0.828,
+    "C": 1.326,
+    "studentized_C": 8.891,
+    "deposits_in_pattern": 195,
+    "area_fraction": 0.472
+   }
+  ],
+  "ci_ratio": 0.5041142881077693,
+  "dropped": [
+   "bouguer_hgm_mgal_per_km"
+  ]
+ },
+ "cv": [
+  {
+   "model": "weights of evidence",
+   "random_cv_auc": 0.776,
+   "spatial_cv_auc": 0.766,
+   "optimism": 0.01
+  },
+  {
+   "model": "gradient boosting, geology",
+   "random_cv_auc": 0.831,
+   "spatial_cv_auc": 0.767,
+   "optimism": 0.063
+  },
+  {
+   "model": "gradient boosting, geology + x/y",
+   "random_cv_auc": 0.848,
+   "spatial_cv_auc": 0.765,
+   "optimism": 0.084
+  },
+  {
+   "model": "gradient boosting, x/y only",
+   "random_cv_auc": 0.829,
+   "spatial_cv_auc": 0.663,
+   "optimism": 0.166
+  }
+ ],
+ "block_size_auc": {
+  "2": 0.836,
+  "6": 0.801,
+  "10": 0.788,
+  "20": 0.786,
+  "30": 0.735,
+  "40": 0.774
+ },
+ "capture_gbm_oob": [
+  {
+   "area_fraction": 0.01,
+   "area_km2": 520.0,
+   "score_cutoff": 0.223,
+   "deposits_captured": 5,
+   "share_captured": 0.02,
+   "lift": 1.969
+  },
+  {
+   "area_fraction": 0.02,
+   "area_km2": 1040.0,
+   "score_cutoff": 0.145,
+   "deposits_captured": 11,
+   "share_captured": 0.043,
+   "lift": 2.165
+  },
+  {
+   "area_fraction": 0.05,
+   "area_km2": 2596.0,
+   "score_cutoff": 0.077,
+   "deposits_captured": 33,
+   "share_captured": 0.13,
+   "lift": 2.598
+  },
+  {
+   "area_fraction": 0.1,
+   "area_km2": 5192.0,
+   "score_cutoff": 0.041,
+   "deposits_captured": 86,
+   "share_captured": 0.339,
+   "lift": 3.386
+  },
+  {
+   "area_fraction": 0.2,
+   "area_km2": 10384.0,
+   "score_cutoff": 0.018,
+   "deposits_captured": 150,
+   "share_captured": 0.591,
+   "lift": 2.953
+  },
+  {
+   "area_fraction": 0.3,
+   "area_km2": 15572.0,
+   "score_cutoff": 0.009,
+   "deposits_captured": 179,
+   "share_captured": 0.705,
+   "lift": 2.349
+  }
+ ],
+ "capture_wofe_oob": [
+  {
+   "area_fraction": 0.01,
+   "area_km2": 520.0,
+   "score_cutoff": 0.392,
+   "deposits_captured": 9,
+   "share_captured": 0.035,
+   "lift": 3.543
+  },
+  {
+   "area_fraction": 0.02,
+   "area_km2": 1040.0,
+   "score_cutoff": 0.351,
+   "deposits_captured": 21,
+   "share_captured": 0.083,
+   "lift": 4.134
+  },
+  {
+   "area_fraction": 0.05,
+   "area_km2": 2596.0,
+   "score_cutoff": 0.25,
+   "deposits_captured": 57,
+   "share_captured": 0.224,
+   "lift": 4.488
+  },
+  {
+   "area_fraction": 0.1,
+   "area_km2": 5192.0,
+   "score_cutoff": 0.106,
+   "deposits_captured": 89,
+   "share_captured": 0.35,
+   "lift": 3.504
+  },
+  {
+   "area_fraction": 0.2,
+   "area_km2": 10384.0,
+   "score_cutoff": 0.051,
+   "deposits_captured": 135,
+   "share_captured": 0.531,
+   "lift": 2.657
+  },
+  {
+   "area_fraction": 0.3,
+   "area_km2": 15572.0,
+   "score_cutoff": 0.021,
+   "deposits_captured": 175,
+   "share_captured": 0.689,
+   "lift": 2.297
+  }
+ ],
+ "ensemble": {
+  "repeats": 20,
+  "auc_mean": 0.7493164848126301,
+  "auc_sd": 0.009780468864708677,
+  "auc_min": 0.7285502070611183,
+  "auc_max": 0.7700903741952092,
+  "cells_always_top10": 146,
+  "cells_sometimes_top10": 3205
+ },
+ "blocks": {
+  "n": 546,
+  "top15": [
+   {
+    "rank": 1,
+    "mean_prob": 0.121,
+    "mean_sd": 0.057,
+    "top10_frequency": 0.79,
+    "known_deposit_cells": 1,
+    "mrds_gold_records": 6,
+    "cover_share": 0.2,
+    "lon": -116.067,
+    "lat": 40.566
+   },
+   {
+    "rank": 2,
+    "mean_prob": 0.109,
+    "mean_sd": 0.059,
+    "top10_frequency": 0.716,
+    "known_deposit_cells": 3,
+    "mrds_gold_records": 13,
+    "cover_share": 0.04,
+    "lon": -116.894,
+    "lat": 40.39
+   },
+   {
+    "rank": 3,
+    "mean_prob": 0.106,
+    "mean_sd": 0.087,
+    "top10_frequency": 0.568,
+    "known_deposit_cells": 2,
+    "mrds_gold_records": 13,
+    "cover_share": 0.44,
+    "lon": -117.25,
+    "lat": 41.2
+   },
+   {
+    "rank": 4,
+    "mean_prob": 0.104,
+    "mean_sd": 0.071,
+    "top10_frequency": 0.638,
+    "known_deposit_cells": 4,
+    "mrds_gold_records": 21,
+    "cover_share": 0.52,
+    "lon": -117.486,
+    "lat": 40.839
+   },
+   {
+    "rank": 5,
+    "mean_prob": 0.1,
+    "mean_sd": 0.066,
+    "top10_frequency": 0.58,
+    "known_deposit_cells": 0,
+    "mrds_gold_records": 0,
+    "cover_share": 0.4,
+    "lon": -117.369,
+    "lat": 41.11
+   },
+   {
+    "rank": 6,
+    "mean_prob": 0.098,
+    "mean_sd": 0.044,
+    "top10_frequency": 0.504,
+    "known_deposit_cells": 0,
+    "mrds_gold_records": 14,
+    "cover_share": 0.2,
+    "lon": -116.068,
+    "lat": 40.476
+   },
+   {
+    "rank": 7,
+    "mean_prob": 0.098,
+    "mean_sd": 0.055,
+    "top10_frequency": 0.636,
+    "known_deposit_cells": 0,
+    "mrds_gold_records": 0,
+    "cover_share": 0.24,
+    "lon": -116.423,
+    "lat": 40.298
+   },
+   {
+    "rank": 8,
+    "mean_prob": 0.095,
+    "mean_sd": 0.039,
+    "top10_frequency": 0.452,
+    "known_deposit_cells": 0,
+    "mrds_gold_records": 0,
+    "cover_share": 0.28,
+    "lon": -115.953,
+    "lat": 40.295
+   },
+   {
+    "rank": 9,
+    "mean_prob": 0.089,
+    "mean_sd": 0.049,
+    "top10_frequency": 0.542,
+    "known_deposit_cells": 1,
+    "mrds_gold_records": 2,
+    "cover_share": 0.28,
+    "lon": -115.947,
+    "lat": 40.655
+   },
+   {
+    "rank": 10,
+    "mean_prob": 0.087,
+    "mean_sd": 0.04,
+    "top10_frequency": 0.666,
+    "known_deposit_cells": 1,
+    "mrds_gold_records": 2,
+    "cover_share": 0.2,
+    "lon": -116.066,
+    "lat": 40.656
+   },
+   {
+    "rank": 11,
+    "mean_prob": 0.086,
+    "mean_sd": 0.035,
+    "top10_frequency": 0.402,
+    "known_deposit_cells": 1,
+    "mrds_gold_records": 1,
+    "cover_share": 0.08,
+    "lon": -115.951,
+    "lat": 40.385
+   },
+   {
+    "rank": 12,
+    "mean_prob": 0.084,
+    "mean_sd": 0.044,
+    "top10_frequency": 0.708,
+    "known_deposit_cells": 1,
+    "mrds_gold_records": 6,
+    "cover_share": 0.28,
+    "lon": -116.776,
+    "lat": 40.479
+   },
+   {
+    "rank": 13,
+    "mean_prob": 0.079,
+    "mean_sd": 0.046,
+    "top10_frequency": 0.526,
+    "known_deposit_cells": 1,
+    "mrds_gold_records": 3,
+    "cover_share": 0.08,
+    "lon": -116.894,
+    "lat": 40.299
+   },
+   {
+    "rank": 14,
+    "mean_prob": 0.074,
+    "mean_sd": 0.041,
+    "top10_frequency": 0.49,
+    "known_deposit_cells": 1,
+    "mrds_gold_records": 2,
+    "cover_share": 0.84,
+    "lon": -117.248,
+    "lat": 40.66
+   },
+   {
+    "rank": 15,
+    "mean_prob": 0.071,
+    "mean_sd": 0.041,
+    "top10_frequency": 0.566,
+    "known_deposit_cells": 3,
+    "mrds_gold_records": 24,
+    "cover_share": 0.04,
+    "lon": -116.05,
+    "lat": 41.737
+   }
+  ],
+  "top_greenfield": [
+   {
+    "rank": 5,
+    "mean_prob": 0.1,
+    "mean_sd": 0.066,
+    "top10_frequency": 0.58,
+    "mrds_gold_records": 0,
+    "cover_share": 0.4,
+    "lon": -117.369,
+    "lat": 41.11
+   },
+   {
+    "rank": 6,
+    "mean_prob": 0.098,
+    "mean_sd": 0.044,
+    "top10_frequency": 0.504,
+    "mrds_gold_records": 14,
+    "cover_share": 0.2,
+    "lon": -116.068,
+    "lat": 40.476
+   },
+   {
+    "rank": 7,
+    "mean_prob": 0.098,
+    "mean_sd": 0.055,
+    "top10_frequency": 0.636,
+    "mrds_gold_records": 0,
+    "cover_share": 0.24,
+    "lon": -116.423,
+    "lat": 40.298
+   },
+   {
+    "rank": 8,
+    "mean_prob": 0.095,
+    "mean_sd": 0.039,
+    "top10_frequency": 0.452,
+    "mrds_gold_records": 0,
+    "cover_share": 0.28,
+    "lon": -115.953,
+    "lat": 40.295
+   },
+   {
+    "rank": 16,
+    "mean_prob": 0.07,
+    "mean_sd": 0.034,
+    "top10_frequency": 0.38,
+    "mrds_gold_records": 0,
+    "cover_share": 0.4,
+    "lon": -116.069,
+    "lat": 40.386
+   }
+  ]
+ },
+ "bias": [
+  {
+   "zone": "exposed bedrock, near a recorded site",
+   "area_share": 0.219,
+   "training_cell_share": 0.768,
+   "mean_probability": 0.038
+  },
+  {
+   "zone": "exposed bedrock, no record within 6 km",
+   "area_share": 0.253,
+   "training_cell_share": 0.0,
+   "mean_probability": 0.016
+  },
+  {
+   "zone": "basin fill, near a recorded site",
+   "area_share": 0.2,
+   "training_cell_share": 0.232,
+   "mean_probability": 0.011
+  },
+  {
+   "zone": "basin fill, no record within 6 km",
+   "area_share": 0.328,
+   "training_cell_share": 0.0,
+   "mean_probability": 0.005
+  }
+ ],
+ "bias_contrast": [
+  {
+   "layer": "dist_fault_km <= 0",
+   "C_all_area": 1.394,
+   "C_explored_only": 1.002
+  },
+  {
+   "layer": "dist_carbonate_km <= 2",
+   "C_all_area": 2.021,
+   "C_explored_only": 1.371
+  },
+  {
+   "layer": "dist_intrusive_km <= 16",
+   "C_all_area": 0.829,
+   "C_explored_only": 0.375
+  },
+  {
+   "layer": "lithodiversity_5km >= 5",
+   "C_all_area": 1.132,
+   "C_explored_only": 0.683
+  },
+  {
+   "layer": "not young basin fill",
+   "C_all_area": 1.326,
+   "C_explored_only": 1.148
+  }
+ ]
+}

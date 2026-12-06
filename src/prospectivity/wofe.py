@@ -34,3 +34,45 @@ def wofe_posterior(evidence: dict, weights: pd.DataFrame, deposits):
     for name, B in evidence.items():
         logit += np.where(B, weights.loc[name, "W+"], weights.loc[name, "W-"])
     return 1 / (1 + np.exp(-logit))
+
+
+def threshold_scan(layer, deposits, thresholds, below=True, mask=None):
+    """Weights for a continuous layer cut at each threshold (cumulative classes).
+
+    For a distance layer use ``below=True`` (pattern = "within d km"); for a layer where
+    high values are favourable use ``below=False``. The usual practice is to pick the
+    threshold with the largest studentised contrast, which balances strength of
+    association (C) against its uncertainty (Bonham-Carter, 1994).
+    ``mask`` limits the study area (e.g. cells with data).
+    """
+    x = np.asarray(layer, float).ravel(); d = np.asarray(deposits, bool).ravel()
+    ok = np.isfinite(x) if mask is None else (np.isfinite(x) & np.asarray(mask, bool).ravel())
+    x, d = x[ok], d[ok]
+    rows = []
+    for t in thresholds:
+        B = x <= t if below else x >= t
+        if B.all() or not B.any():
+            continue
+        w = weights_of_evidence({"b": B}, d).iloc[0]
+        rows.append({"threshold": t, **w.to_dict()})
+    return pd.DataFrame(rows).set_index("threshold")
+
+
+def best_threshold(scan: pd.DataFrame, min_area_fraction=0.02):
+    """Threshold with the largest studentised contrast, ignoring tiny patterns."""
+    ok = scan[scan["area_fraction"] >= min_area_fraction]
+    return float(ok["studentized_C"].idxmax())
+
+
+def ci_ratio(posterior, deposits):
+    """Overall conditional-independence check: observed / predicted number of deposits.
+
+    If the evidence layers are conditionally independent, the posterior probabilities
+    summed over all cells should roughly equal the number of training deposits.
+    Values well below 1 mean correlated layers are double-counting evidence and the
+    posterior is inflated (see Agterberg & Cheng, 2002, for a formal test).
+    The ranking can still be useful; the probabilities should not be read literally.
+    """
+    p = np.asarray(posterior, float); d = np.asarray(deposits, bool)
+    ok = np.isfinite(p)
+    return float(d[ok].sum() / p[ok].sum())
