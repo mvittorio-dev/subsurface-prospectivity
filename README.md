@@ -88,7 +88,9 @@ The writers are in `prospectivity.geoout` (`write_geotiff`, `write_vector`, `pol
   Standard reference for weights of evidence, the model implemented in `wofe.py`.
 - Roberts, D. R., et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. *Ecography*, 40(8), 913–929. https://doi.org/10.1111/ecog.02881
   Explains why random cross-validation inflates accuracy on spatial data; the basis for the block CV in `spatial_cv.py`.
-- Ploton, P., et al. (2020). Spatial validation reveals poor predictive performance of large-scale ecological mapping models. *Nature Communications*, 11, 4540. https://doi.org/10.1038/s41467-020-18321-y
+- Meyer, H., & Pebesma, E. (2022). Machine learning-based global maps of ecological variables and the challenge of assessing them. *Nature Communications*, 13(1), 2208. https://doi.org/10.1038/s41467-022-29838-9
+  Recent review of why random cross-validation overstates map accuracy and how to assess predictions in areas without training data; supports the spatial-CV design here.
+- Ploton, P., et al. (2020). Spatial validation reveals poor predictive performance of large-scale ecological mapping models. *Nature Communications*, 11(1), 4540. https://doi.org/10.1038/s41467-020-18321-y
   Shows how much spatial autocorrelation inflates map accuracy; the motivating evidence for spatial validation.
 - Chung, C. F., & Fabbri, A. G. (1999). Probabilistic prediction models for landslide hazard mapping. *Photogrammetric Engineering & Remote Sensing*, 65(12), 1389–1399.
   Although framed for landslides, this paper introduced the success-rate and prediction-rate curves computed in `curves.py`, now standard in mineral and hydrocarbon prospectivity.
