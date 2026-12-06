@@ -56,6 +56,32 @@ The same workflow applies to any presence-only or sparse-label spatial target:
 
 USGS National Geophysical Database (gravity and magnetics), USGS MRDS / USMIN mineral occurrences, state geological survey well databases, NREL geothermal heat-flow maps, BGS / EGDI (Europe)
 
+## Maps and GIS files
+
+`python examples/gis_outputs.py` writes the results as standard GIS files and draws the map below. Copies are in [`docs/sample_outputs/`](docs/sample_outputs/) (synthetic basin, placed in UTM zone 31N so the files carry a real CRS).
+
+![map](docs/figures/prospectivity_map.png)
+
+| File | Contents |
+|---|---|
+| [`prospectivity.tif`](docs/sample_outputs/prospectivity.tif) | bands: gbm_probability_spatial_cv, wofe_posterior, true_probability (1 km cells) |
+| [`covariates.tif`](docs/sample_outputs/covariates.tif) | one band per evidence layer |
+| [`discoveries.gpkg`](docs/sample_outputs/discoveries.gpkg) | discovery points; layer cv_blocks = the spatial-CV blocks |
+
+GeoTIFFs are tiled and compressed with overviews, and every band is named. GeoPackages can hold several layers. Both open directly in ArcGIS Pro (drag into the map or Add Data), QGIS (Layer > Add Layer, or drag and drop) and GeoLibre, and in Python:
+
+```python
+import rasterio
+with rasterio.open("docs/sample_outputs/prospectivity.tif") as src:
+    print(src.crs, src.descriptions)
+    band1 = src.read(1)
+import geopandas as gpd
+print(gpd.list_layers("docs/sample_outputs/discoveries.gpkg"))
+gdf = gpd.read_file("docs/sample_outputs/discoveries.gpkg")
+```
+
+The writers are in `prospectivity.geoout` (`write_geotiff`, `write_vector`, `polygons_from_labels`) if you want the same outputs from your own data. They need `pip install ".[gis]"` (rasterio, geopandas, pyarrow).
+
 ## References
 
 - Bonham-Carter, G. F. (1994). *Geographic Information Systems for Geoscientists: Modelling with GIS*. Pergamon.
