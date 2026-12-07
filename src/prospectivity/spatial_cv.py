@@ -26,13 +26,13 @@ class SpatialBlockKFold:
         return self.n_splits
 
     def split(self, X=None, y=None, groups=None):
-        bx = np.floor(self.coords[:, 0] / self.block_size).astype(int)
-        by = np.floor(self.coords[:, 1] / self.block_size).astype(int)
-        block = bx * 100003 + by
-        ub = np.unique(block)
+        cells = np.floor(self.coords / self.block_size).astype(np.int64)
+        # One id per (column, row) block. Using the pair itself avoids collisions that an
+        # arithmetic key such as bx * K + by produces for negative or large coordinates.
+        _, block = np.unique(cells, axis=0, return_inverse=True)
+        block = block.ravel()
         rng = np.random.default_rng(self.random_state)
-        fold_of = dict(zip(ub, rng.permutation(len(ub)) % self.n_splits))
-        folds = np.array([fold_of[b] for b in block])
+        folds = (rng.permutation(block.max() + 1) % self.n_splits)[block]
         for k in range(self.n_splits):
             test = folds == k
             train = ~test
