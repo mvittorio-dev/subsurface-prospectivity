@@ -119,6 +119,10 @@ gdf = gpd.read_file("docs/sample_outputs/discoveries.gpkg")
 
 The writers are in `prospectivity.geoout` (`write_geotiff`, `write_vector`, `polygons_from_labels`) if you want the same outputs from your own data. They need `pip install ".[gis]"` (rasterio, geopandas, pyarrow).
 
+## Learning with this repo
+
+If you are studying spatial machine learning, this repo doubles as a course module: weights of evidence, why random cross-validation flatters maps (and how block size changes the answer), and ranking ground for an exploration budget. The questions and exercises are in [LEARNING.md](LEARNING.md), with answer sketches you can open after trying them. Corrections and better answers are welcome.
+
 ## References
 
 - Bonham-Carter, G. F. (1994). *Geographic Information Systems for Geoscientists: Modelling with GIS*. Pergamon.
