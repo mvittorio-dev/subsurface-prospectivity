@@ -119,9 +119,9 @@ gdf = gpd.read_file("docs/sample_outputs/discoveries.gpkg")
 
 The writers are in `prospectivity.geoout` (`write_geotiff`, `write_vector`, `polygons_from_labels`) if you want the same outputs from your own data. They need `pip install ".[gis]"` (rasterio, geopandas, pyarrow).
 
-## Learning with this repo
+## Technical notes
 
-If you are studying spatial machine learning, this repo doubles as a course module: weights of evidence, why random cross-validation flatters maps (and how block size changes the answer), and ranking ground for an exploration budget. The questions and exercises are in [LEARNING.md](LEARNING.md), with answer sketches you can open after trying them. Corrections and better answers are welcome.
+The assumptions behind weights of evidence, how block size changes the honest validation score, why feature selection with random cross-validation misleads, and how to rank ground for a budget. See [TECHNICAL_NOTES.md](TECHNICAL_NOTES.md).
 
 ## References
 
